@@ -564,12 +564,11 @@ export default defineConfig({
 | A2 | Default fallback brand name `"StudioGear Rentals"` when `NEXT_PUBLIC_BRAND_NAME` is unset | Project Structure / `.env.example` | Low — overridden immediately via `NEXT_PUBLIC_BRAND_NAME` in `.env.local` and Vercel env vars |
 | A3 | Exact patch versions of `next`, `react`, `react-dom`, `typescript`, `@types/*` installed by `create-next-app@latest` and `npm install` | Standard Stack / Package Legitimacy Audit | Low — `package-lock.json` pins exact compatible versions at install time (live `npm view` timed out in sandbox) |
 
-## Open Questions
+## Open Questions (RESOLVED)
 
-1. **Live Supabase project credentials & `npm install` network access during execution**
+1. **RESOLVED: Live Supabase project credentials & `npm install` network access during execution**
    - What we know: The research sandbox blocks outbound CLI registry calls (`npm view` timed out; `supabase` CLI is not installed locally).
-   - What's unclear: Whether the owner has already provisioned a Supabase project URL + `anon` key for `.env.local` and whether execution will run with network access (`BypassSandbox: true`).
-   - Recommendation: Design Phase 1 plans so scaffolding/build/Vitest tests are verified locally (`npx tsc --noEmit`, `npm run lint`, `npm run build`, `npm run test:ci`), provide explicit plain-language Supabase SQL Editor instructions for `001_schema_and_rls.sql` + `002_seed_services.sql`, and include a dedicated human-verify checkpoint with exact `curl.exe` privacy checks and 360px real-phone verification steps.
+   - Resolution: Phase 1 plans (`01-01` and `01-04`) handle both via explicit human gates and graceful missing-env fallback (building cleanly with empty/missing Supabase env vars, running `npm install` with user-approved network access after the `[SUS]` package legitimacy checkpoint, and providing plain-language Supabase SQL Editor + `curl.exe` PostgREST privacy verification + 360px real-phone QA instructions in `01-04`).
 
 ## Environment Availability
 
