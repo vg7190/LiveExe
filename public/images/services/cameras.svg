@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="Cameras rental illustration">
+  <defs>
+    <linearGradient id="bg-cam" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg-cam)"/>
+  <circle cx="200" cy="150" r="102" fill="#FFFFFF" opacity="0.75"/>
+  <rect x="88" y="96" width="224" height="128" rx="18" fill="#0F172A"/>
+  <path d="M148 96 L164 72 H236 L252 96 Z" fill="#0F172A"/>
+  <rect x="174" y="80" width="52" height="10" rx="5" fill="#2563EB"/>
+  <rect x="108" y="84" width="26" height="12" rx="4" fill="#2563EB"/>
+  <rect x="272" y="112" width="24" height="14" rx="4" fill="#E2E8F0"/>
+  <circle cx="200" cy="162" r="52" fill="#E2E8F0"/>
+  <circle cx="200" cy="162" r="42" fill="#0F172A"/>
+  <circle cx="200" cy="162" r="28" fill="#2563EB"/>
+  <circle cx="200" cy="162" r="14" fill="#0F172A"/>
+  <circle cx="212" cy="148" r="6" fill="#F8FAFC" opacity="0.85"/>
+  <circle cx="122" cy="126" r="6" fill="#2563EB"/>
+  <rect x="150" y="236" width="100" height="8" rx="4" fill="#CBD5E1"/>
+</svg>
