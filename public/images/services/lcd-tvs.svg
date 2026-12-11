@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="LCD TVs rental illustration">
+  <defs>
+    <linearGradient id="bg-lcd" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg-lcd)"/>
+  <circle cx="200" cy="150" r="102" fill="#FFFFFF" opacity="0.75"/>
+  <!-- Event LCD screen -->
+  <rect x="76" y="64" width="248" height="146" rx="12" fill="#0F172A"/>
+  <rect x="88" y="76" width="224" height="122" rx="6" fill="#2563EB"/>
+  <rect x="104" y="92" width="128" height="16" rx="4" fill="#F8FAFC" opacity="0.9"/>
+  <rect x="104" y="118" width="90" height="10" rx="3" fill="#E2E8F0" opacity="0.75"/>
+  <rect x="104" y="136" width="110" height="10" rx="3" fill="#E2E8F0" opacity="0.55"/>
+  <circle cx="268" cy="136" r="24" fill="#F8FAFC" opacity="0.22"/>
+  <polygon points="262,124 282,136 262,148" fill="#F8FAFC"/>
+  <!-- Dual truss/floor stand -->
+  <rect x="148" y="210" width="14" height="38" fill="#0F172A"/>
+  <rect x="238" y="210" width="14" height="38" fill="#0F172A"/>
+  <rect x="116" y="244" width="168" height="12" rx="6" fill="#0F172A"/>
+  <rect x="182" y="214" width="36" height="6" rx="3" fill="#2563EB"/>
+</svg>

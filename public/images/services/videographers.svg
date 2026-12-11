@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="Videographers crew illustration">
+  <defs>
+    <linearGradient id="bg-video" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg-video)"/>
+  <circle cx="200" cy="150" r="102" fill="#FFFFFF" opacity="0.75"/>
+  <!-- Videographer operator silhouette -->
+  <circle cx="182" cy="116" r="32" fill="#0F172A"/>
+  <path d="M112 254 C112 198 140 166 184 166 C228 166 254 198 254 254 Z" fill="#0F172A"/>
+  <!-- Shoulder-mounted cinema rig -->
+  <rect x="148" y="138" width="124" height="44" rx="10" fill="#2563EB"/>
+  <rect x="160" y="124" width="64" height="14" rx="5" fill="#0F172A"/>
+  <rect x="272" y="142" width="38" height="36" rx="5" fill="#0F172A"/>
+  <polygon points="310,146 332,136 332,184 310,174" fill="#0F172A"/>
+  <!-- Shoulder pad & handgrips -->
+  <path d="M158 182 H202 L192 196 H162 Z" fill="#E2E8F0"/>
+  <path d="M240 182 V214 M262 182 V214" stroke="#E2E8F0" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="212" cy="160" r="9" fill="#F8FAFC"/>
+  <circle cx="212" cy="160" r="4" fill="#0F172A"/>
+</svg>
