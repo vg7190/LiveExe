@@ -1,6 +1,8 @@
-import { describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { StickyBottomBar } from '@/components/booking/StickyBottomBar';
+
+afterEach(cleanup);
 
 describe('StickyBottomBar', () => {
   it('renders safe-area bottom padding, empty summary, Rs 0 / day, disclaimer, and disabled CTA at 0 units', () => {

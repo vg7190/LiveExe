@@ -1,7 +1,10 @@
-import { describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { useState } from 'react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { ServiceCard } from '@/components/booking/ServiceCard';
 import type { PublicService } from '@/types/booking';
+
+afterEach(cleanup);
 
 const cameraService: PublicService = {
   id: 'svc-cam',
@@ -108,13 +111,22 @@ describe('ServiceCard', () => {
 
   it('auto-selects on focus, allows transient empty string while typing, and coerces empty to 0 on blur', () => {
     const onQuantityChange = vi.fn();
-    render(
-      <ServiceCard
-        service={cameraService}
-        quantity={2}
-        onQuantityChange={onQuantityChange}
-      />,
-    );
+
+    function ControlledCard() {
+      const [qty, setQty] = useState(2);
+      return (
+        <ServiceCard
+          service={cameraService}
+          quantity={qty}
+          onQuantityChange={(id, nextQty) => {
+            onQuantityChange(id, nextQty);
+            setQty(nextQty);
+          }}
+        />
+      );
+    }
+
+    render(<ControlledCard />);
 
     const input = screen.getByRole('textbox', {
       name: 'Cameras quantity',
