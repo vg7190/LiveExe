@@ -30,7 +30,13 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. Visitor can adjust item quantities with `>=44×44px` `+/-` stepper buttons or by typing directly into a numeric input (`>=16px` font, auto-selecting on focus, allowing temporary empty input), cleanly capped at `min(100, max_qty ?? 100)`, with selected cards displaying an active highlight and live per-card daily subtotal.
   3. Sticky bottom bar (with `env(safe-area-inset-bottom)` clearance) displays a compact selection summary, live `Estimated total`, and `"Final price confirmed on call"` disclaimer, keeping its primary action button disabled until at least one item has `qty > 0`.
   4. Unauthenticated (`anon`) Supabase queries can read only active services' customer-facing columns (`public_services`) and are blocked from reading `owned_in_house`, `internal_cost_per_day`, inactive services, or `leads`, with all API keys and secrets kept strictly in environment variables.
-**Plans**: TBD
+**Plans:** 4 plans
+
+Plans:
+- [ ] 01-01-PLAN.md — Package legitimacy gate, Next.js 16 + Tailwind v4 + Vitest scaffold & public_services SSR tracer
+- [ ] 01-02-PLAN.md — Supabase schema, column-level RLS privacy, 7-service seed SQL & 4:3 placeholder SVGs
+- [ ] 01-03-PLAN.md — Indian currency formatting, clamping, 360px 2-column catalog UI, sticky bar & Vitest suite
+- [ ] 01-04-PLAN.md — Full build/secret-scan verification & live Supabase/360px phone check
 **UI hint**: yes
 
 ### Phase 2: IST Date Selection & Step Navigation
@@ -90,7 +96,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Project Setup, Database Privacy & 360px Catalog | 0/TBD | Not started | - |
+| 1. Project Setup, Database Privacy & 360px Catalog | 0/4 | Planned | - |
 | 2. IST Date Selection & Step Navigation | 0/TBD | Not started | - |
 | 3. Modular Contact Step & Turnstile Widget | 0/TBD | Not started | - |
 | 4. Lead Creation API, Rate Limiting & Resend Alerts | 0/TBD | Not started | - |
