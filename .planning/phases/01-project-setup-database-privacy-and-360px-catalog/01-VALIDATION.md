@@ -3,7 +3,7 @@ phase: "01"
 slug: "project-setup-database-privacy-and-360px-catalog"
 status: validated
 nyquist_compliant: true
-wave_0_complete: false
+wave_0_complete: true
 created: "2026-12-11"
 ---
 
