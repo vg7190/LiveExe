@@ -12,7 +12,7 @@ Build a mobile-first, single-page equipment and crew rental lead-capture web app
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Project Setup, Database Privacy & 360px Catalog** - Supabase schema, RLS column privacy, 7 seeded services, 360px catalog tiles, quantity controls, and sticky total bar
+- [x] **Phase 1: Project Setup, Database Privacy & 360px Catalog** - Supabase schema, RLS column privacy, 7 seeded services, 360px catalog tiles, quantity controls, and sticky total bar (completed 2026-12-12)
 - [ ] **Phase 2: IST Date Selection & Step Navigation** - `Asia/Kolkata` date selection, 1-tap presets, inclusive day calculation, estimate recalculation, and back navigation with state preservation
 - [ ] **Phase 3: Modular Contact Step & Turnstile Widget** - OTP-ready `ContactStep` with `+91` Indian mobile normalization/validation, Cloudflare Turnstile widget, and `"Call me"` gating
 - [ ] **Phase 4: Lead Creation API, Rate Limiting & Resend Alerts** - Server-authoritative `POST /api/leads` with honeypot, Turnstile verify, Postgres rate limits, DB-first lead save, and `LARGE ORDER` Resend email with retry
@@ -33,10 +33,10 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans:** 4 plans
 
 Plans:
-- [ ] 01-01-PLAN.md — Package legitimacy gate, Next.js 16 + Tailwind v4 + Vitest scaffold & public_services SSR tracer
-- [ ] 01-02-PLAN.md — Supabase schema, column-level RLS privacy, 7-service seed SQL & 4:3 placeholder SVGs
-- [ ] 01-03-PLAN.md — Indian currency formatting, clamping, 360px 2-column catalog UI, sticky bar & Vitest suite
-- [ ] 01-04-PLAN.md — Full build/secret-scan verification & live Supabase/360px phone check
+- [x] 01-01-PLAN.md — Package legitimacy gate, Next.js 16 + Tailwind v4 + Vitest scaffold & public_services SSR tracer
+- [x] 01-02-PLAN.md — Supabase schema, column-level RLS privacy, 7-service seed SQL & 4:3 placeholder SVGs
+- [x] 01-03-PLAN.md — Indian currency formatting, clamping, 360px 2-column catalog UI, sticky bar & Vitest suite
+- [x] 01-04-PLAN.md — Full build/secret-scan verification & live Supabase/360px phone check
 **UI hint**: yes
 
 ### Phase 2: IST Date Selection & Step Navigation
@@ -96,7 +96,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Project Setup, Database Privacy & 360px Catalog | 0/4 | Planned | - |
+| 1. Project Setup, Database Privacy & 360px Catalog | 4/4 | Complete | 2026-12-12 |
 | 2. IST Date Selection & Step Navigation | 0/TBD | Not started | - |
 | 3. Modular Contact Step & Turnstile Widget | 0/TBD | Not started | - |
 | 4. Lead Creation API, Rate Limiting & Resend Alerts | 0/TBD | Not started | - |

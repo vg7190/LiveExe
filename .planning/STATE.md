@@ -1,55 +1,55 @@
 ---
 gsd_state_version: "1.0"
-current_phase: 1
-current_phase_name: Project Setup, Database Privacy & 360px Catalog
-status: executing
-stopped_at: Completed Phase 1 Wave 3 (01-04)
-last_updated: "2026-12-12T16:04:23.483Z"
-last_activity: 2026-12-11
-last_activity_desc: Phase 1 execution started
-state_head: 53ca0ad43baebeb9a4515f090953c6806d402744
+current_phase: 2
+current_phase_name: IST Date Selection & Step Navigation
+status: ready
+stopped_at: Phase 1 complete, ready to plan Phase 2
+last_updated: "2026-12-12T16:10:00Z"
+last_activity: 2026-12-12
+last_activity_desc: Phase 1 complete (4/4 plans verified)
+state_head: 6fcb5e6
 progress:
   total_phases: 5
-  completed_phases: 0
+  completed_phases: 1
   total_plans: 4
   completed_plans: 4
-  percent: 0
+  percent: 20
 ---
 
 # Project State
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-12-11)
+See: .planning/PROJECT.md (updated 2026-12-12)
 
 **Core value:** A mobile visitor can select rental equipment and crew, choose dates, see a clear estimated total, and submit a verified, spam-protected callback lead that reliably lands in the owner's email inbox without ever losing a submission.
-**Current focus:** Phase 1 — Project Setup, Database Privacy & 360px Catalog
+**Current focus:** Phase 2 — IST Date Selection & Step Navigation
 
 ## Current Position
 
-Phase: 1 (Project Setup, Database Privacy & 360px Catalog) — EXECUTING
-Plan: 1 of 4
-Status: Executing Phase 1
-Last activity: 2026-12-11 — Phase 1 execution started
+Phase: 2 of 5 (IST Date Selection & Step Navigation) — READY TO PLAN
+Plan: 0 of TBD in current phase
+Status: Ready to plan
+Last activity: 2026-12-12 — Phase 1 verified and completed (12/12 must-haves, 29/29 tests)
 
-Progress: [░░░░░░░░░░] 0%
+Progress: [██░░░░░░░░] 20%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 0
-- Average duration: -
-- Total execution time: 0.0 hours
+- Total plans completed: 4
+- Average duration: ~8 min
+- Total execution time: 0.55 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| - | - | - | - |
+| 1 | 4 | 33 min | ~8 min |
 
 **Recent Trend:**
-- Last 5 plans: -
-- Trend: -
+- Last 4 plans: 01-01 (12m), 01-02 (2m), 01-03 (4m), 01-04 (15m)
+- Trend: Consistent
 
 *Updated after each plan completion*
 
@@ -64,6 +64,8 @@ Recent decisions affecting current work:
 - [Init]: IST (`Asia/Kolkata`) date handling, max 1 year ahead, max 30 inclusive days
 - [Init]: Seed 7 initial service categories with placeholder images and configurable brand name
 - [Init]: Cloudflare Turnstile invisible/managed mode + DB-first lead save + idempotent Resend alert
+- [Phase 1]: 2-column uniform `col-span-1` tile grid with 4:3 SVG placeholders and clean light theme
+- [Phase 1]: Column-level `GRANT SELECT` + `public_services` (`security_invoker = on`) verified against live Supabase (`401/42501` on internal columns and `leads`)
 
 ### Pending Todos
 
@@ -81,6 +83,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-12-12T16:04:23.421Z
-Stopped at: Completed Phase 1 Wave 3 (01-04)
+Last session: 2026-12-12T16:10:00Z
+Stopped at: Phase 1 complete, ready to plan Phase 2
 Resume file: None
