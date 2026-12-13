@@ -48,7 +48,13 @@ Plans:
   1. Visitor cannot select dates prior to today in India Standard Time (`Asia/Kolkata`), end dates earlier than the start date (`end >= start`), dates more than 1 year ahead, or rentals exceeding 30 inclusive days.
   2. Visitor can tap quick 1-tap presets (`Today (1 day)`, `Tomorrow`, `3 Days`, `7 Days`) or edit start/end date inputs directly and immediately see the inclusive day count (`end - start + 1`, same-day = `1 day`) and `Estimated total` recalculate live.
   3. Visitor can tap `← Back` or use the phone/browser Back button across steps without losing selected items, quantities, dates, or entered phone number.
-**Plans**: TBD
+**Plans:** 4 plans
+
+Plans:
+- [ ] 02-01-PLAN.md — Vertical tracer: Step 1 → Step 2 IST date domain (`src/lib/dates.ts`), `DateStep`, & unit tests
+- [ ] 02-02-PLAN.md — Multi-day `StickyBottomBar`, `computeMultiDayTotal`, Safari date CSS, & component tests
+- [ ] 02-03-PLAN.md — History API (`pushState`/`popstate`), `sessionStorage` draft sync, & `BookingFunnel` integration tests
+- [ ] 02-04-PLAN.md — Full build/secret-scan verification & 360px real-phone IST date/Back QA
 **UI hint**: yes
 
 ### Phase 3: Modular Contact Step & Turnstile Widget
@@ -97,7 +103,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Project Setup, Database Privacy & 360px Catalog | 4/4 | Complete | 2026-12-12 |
-| 2. IST Date Selection & Step Navigation | 0/TBD | Not started | - |
+| 2. IST Date Selection & Step Navigation | 0/4 | Planned | - |
 | 3. Modular Contact Step & Turnstile Widget | 0/TBD | Not started | - |
 | 4. Lead Creation API, Rate Limiting & Resend Alerts | 0/TBD | Not started | - |
 | 5. Mobile Polish, Thank-You Screen & Production Launch | 0/TBD | Not started | - |
