@@ -3,6 +3,7 @@ import {
   GLOBAL_MAX_QTY,
   clampQuantity,
   computeCatalogEstimate,
+  computeMultiDayTotal,
   getServiceCap,
 } from '@/lib/pricing';
 import type { PublicService } from '@/types/booking';
@@ -113,5 +114,30 @@ describe('computeCatalogEstimate', () => {
       totalUnits: 3,
       dailyTotal: 4500,
     });
+  });
+});
+
+describe('computeMultiDayTotal', () => {
+  it('computes exact integer rupee totals for 1, 3, and 30 inclusive days', () => {
+    expect(computeMultiDayTotal(2500, 1)).toBe(2500);
+    expect(computeMultiDayTotal(7500, 3)).toBe(22500);
+    expect(computeMultiDayTotal(10000, 30)).toBe(300000);
+  });
+
+  it('clamps zero, negative, and non-finite inputs cleanly to 0', () => {
+    expect(computeMultiDayTotal(2500, 0)).toBe(0);
+    expect(computeMultiDayTotal(0, 3)).toBe(0);
+    expect(computeMultiDayTotal(-2500, 3)).toBe(0);
+    expect(computeMultiDayTotal(2500, -2)).toBe(0);
+    expect(computeMultiDayTotal(Number.NaN, 3)).toBe(0);
+    expect(computeMultiDayTotal(2500, Number.NaN)).toBe(0);
+    expect(computeMultiDayTotal(Number.POSITIVE_INFINITY, 3)).toBe(0);
+    expect(computeMultiDayTotal(2500, Number.POSITIVE_INFINITY)).toBe(0);
+  });
+
+  it('floors fractional days and rounds daily total consistently', () => {
+    expect(computeMultiDayTotal(2500, 3.8)).toBe(7500);
+    expect(computeMultiDayTotal(2500.6, 2)).toBe(5002);
+    expect(computeMultiDayTotal(2500, 0.9)).toBe(0);
   });
 });

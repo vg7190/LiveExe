@@ -1,10 +1,25 @@
-import { afterEach, describe, expect, it } from 'vitest';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from '@testing-library/react';
 import { BookingFunnel } from '@/components/booking/BookingFunnel';
 import { CatalogStep } from '@/components/booking/CatalogStep';
 import type { PublicService } from '@/types/booking';
 
-afterEach(cleanup);
+beforeEach(() => {
+  window.sessionStorage.clear();
+  window.history.replaceState(null, '');
+});
+
+afterEach(() => {
+  cleanup();
+  window.sessionStorage.clear();
+  window.history.replaceState(null, '');
+});
 
 const seededServices: PublicService[] = [
   {
@@ -121,7 +136,7 @@ describe('CatalogStep', () => {
 });
 
 describe('BookingFunnel', () => {
-  it('renders brand header, pb-32 clearance, live sticky bar updates, and Phase 1 preview notice', () => {
+  it('renders brand header, pb-32 clearance, transitions Step 1 -> Step 2 -> Back, and shows Phase 2 preview banner', async () => {
     render(
       <BookingFunnel
         initialServices={seededServices}
@@ -155,9 +170,35 @@ describe('BookingFunnel', () => {
     expect(cta).toBeEnabled();
 
     fireEvent.click(cta);
+
+    expect(
+      screen.getByText('Step 2 of 3 · Select Dates'),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'Today (1 day)' }),
+    ).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByText(/1 day \(inclusive\)/)).toBeInTheDocument();
+
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Back to equipment selection' }),
+    );
+
+    await waitFor(() => {
+      expect(
+        screen.getByText('Step 1 of 3 · Select Equipment'),
+      ).toBeInTheDocument();
+    });
+    expect(screen.getByText('2 items · 2 units')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /Select Dates/i }));
+    fireEvent.click(
+      screen.getByRole('button', { name: /Continue to Contact/i }),
+    );
+
     const notice = screen.getByRole('status');
-    expect(notice).toHaveTextContent('Rs 7,500 / day');
-    expect(notice).toHaveTextContent(/Phase 2/i);
+    expect(notice).toHaveTextContent(
+      'Contact step activates in Phase 3. Your selected dates and equipment are saved.',
+    );
 
     fireEvent.click(screen.getByRole('button', { name: /Dismiss/i }));
     expect(screen.queryByRole('status')).not.toBeInTheDocument();

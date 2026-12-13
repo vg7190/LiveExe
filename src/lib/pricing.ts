@@ -45,3 +45,17 @@ export function computeCatalogEstimate(
 
   return { selectedItemCount, totalUnits, dailyTotal };
 }
+
+/** Compute estimated multi-day rental total (`dailyTotal * days`), clamping invalid inputs to 0. */
+export function computeMultiDayTotal(dailyTotal: number, days: number): number {
+  if (
+    !Number.isFinite(dailyTotal) ||
+    !Number.isFinite(days) ||
+    dailyTotal <= 0 ||
+    days <= 0
+  ) {
+    return 0;
+  }
+
+  return Math.round(dailyTotal) * Math.floor(days);
+}

@@ -57,4 +57,72 @@ describe('StickyBottomBar', () => {
 
     expect(screen.getByText('1 item · 1 unit')).toBeInTheDocument();
   });
+
+  it('uses pt-3 padding and singular day label in Step 2 mode when days=1', () => {
+    const onContinue = vi.fn();
+    const { container } = render(
+      <StickyBottomBar
+        estimate={{ selectedItemCount: 1, totalUnits: 2, dailyTotal: 2500 }}
+        onContinue={onContinue}
+        ctaLabel="Continue to Contact"
+        days={1}
+        isCtaDisabled={false}
+      />,
+    );
+
+    const bar = container.firstElementChild as HTMLElement;
+    expect(bar.className).toContain('pt-3');
+    expect(bar.className).toContain('pb-safe');
+
+    expect(screen.getByText('1 item · 1 day')).toBeInTheDocument();
+    expect(screen.getByText('Rs 2,500')).toBeInTheDocument();
+    expect(
+      screen.getByText('Final price confirmed on call'),
+    ).toBeInTheDocument();
+
+    const cta = screen.getByRole('button', { name: /Continue to Contact/i });
+    expect(cta).toBeEnabled();
+    fireEvent.click(cta);
+    expect(onContinue).toHaveBeenCalledTimes(1);
+  });
+
+  it('renders multi-day total and plural day label in Step 2 mode when days=3', () => {
+    const onContinue = vi.fn();
+    render(
+      <StickyBottomBar
+        estimate={{ selectedItemCount: 2, totalUnits: 3, dailyTotal: 7500 }}
+        onContinue={onContinue}
+        ctaLabel="Continue to Contact"
+        days={3}
+        isCtaDisabled={false}
+      />,
+    );
+
+    expect(screen.getByText('2 items · 3 days')).toBeInTheDocument();
+    expect(screen.getByText('Rs 22,500')).toBeInTheDocument();
+
+    const cta = screen.getByRole('button', { name: /Continue to Contact/i });
+    expect(cta).toBeEnabled();
+  });
+
+  it('renders Select valid dates, em-dash total, and disabled CTA when days is null or isCtaDisabled is true', () => {
+    render(
+      <StickyBottomBar
+        estimate={{ selectedItemCount: 2, totalUnits: 3, dailyTotal: 7500 }}
+        onContinue={vi.fn()}
+        ctaLabel="Continue to Contact"
+        days={null}
+        isCtaDisabled={true}
+      />,
+    );
+
+    expect(screen.getByText('Select valid dates')).toBeInTheDocument();
+    expect(screen.getByText('—')).toBeInTheDocument();
+    expect(
+      screen.getByText('Final price confirmed on call'),
+    ).toBeInTheDocument();
+
+    const cta = screen.getByRole('button', { name: /Continue to Contact/i });
+    expect(cta).toBeDisabled();
+  });
 });
