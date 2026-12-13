@@ -18,11 +18,11 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Dates & Navigation
 
-- [ ] **DATE-01**: User can pick start and end dates anchored to India Standard Time (`Asia/Kolkata`) so past dates before today IST are always disabled
-- [ ] **DATE-02**: User cannot pick an end date earlier than the start date (`end >= start`), dates more than 1 year ahead, or rentals exceeding 30 inclusive days
-- [ ] **DATE-03**: User sees the inclusive rental day count (`end - start + 1`, where same-day = `1 day`) and the `Estimated total` (`sum(price_per_day × qty) × days`) update live
-- [ ] **DATE-04**: User can tap quick 1-tap date presets (`Today (1 day)`, `Tomorrow`, `3 Days`, `7 Days`) to fill start/end dates instantly while keeping date inputs editable
-- [ ] **DATE-05**: User can move back between steps via a visible `← Back` control or phone/browser Back button without losing selected items, quantities, dates, or phone number (preserved via History API + `sessionStorage`)
+- [x] **DATE-01**: User can pick start and end dates anchored to India Standard Time (`Asia/Kolkata`) so past dates before today IST are always disabled
+- [x] **DATE-02**: User cannot pick an end date earlier than the start date (`end >= start`), dates more than 1 year ahead, or rentals exceeding 30 inclusive days
+- [x] **DATE-03**: User sees the inclusive rental day count (`end - start + 1`, where same-day = `1 day`) and the `Estimated total` (`sum(price_per_day × qty) × days`) update live
+- [x] **DATE-04**: User can tap quick 1-tap date presets (`Today (1 day)`, `Tomorrow`, `3 Days`, `7 Days`) to fill start/end dates instantly while keeping date inputs editable
+- [x] **DATE-05**: User can move back between steps via a visible `← Back` control or phone/browser Back button without losing selected items, quantities, dates, or phone number (preserved via History API + `sessionStorage`)
 
 ### Contact & Confirmation
 
@@ -94,11 +94,11 @@ Which phases cover which requirements. Updated during roadmap creation.
 | CAT-04 | Phase 1 | Complete |
 | CAT-05 | Phase 1 | Complete |
 | CAT-06 | Phase 5 | Pending |
-| DATE-01 | Phase 2 | Pending |
-| DATE-02 | Phase 2 | Pending |
-| DATE-03 | Phase 2 | Pending |
-| DATE-04 | Phase 2 | Pending |
-| DATE-05 | Phase 2 | Pending |
+| DATE-01 | Phase 2 | Complete |
+| DATE-02 | Phase 2 | Complete |
+| DATE-03 | Phase 2 | Complete |
+| DATE-04 | Phase 2 | Complete |
+| DATE-05 | Phase 2 | Complete |
 | CONT-01 | Phase 3 | Pending |
 | CONT-02 | Phase 3 | Pending |
 | CONT-03 | Phase 3 | Pending |

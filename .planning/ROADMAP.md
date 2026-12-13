@@ -13,7 +13,7 @@ Build a mobile-first, single-page equipment and crew rental lead-capture web app
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Project Setup, Database Privacy & 360px Catalog** - Supabase schema, RLS column privacy, 7 seeded services, 360px catalog tiles, quantity controls, and sticky total bar (completed 2026-12-12)
-- [ ] **Phase 2: IST Date Selection & Step Navigation** - `Asia/Kolkata` date selection, 1-tap presets, inclusive day calculation, estimate recalculation, and back navigation with state preservation
+- [x] **Phase 2: IST Date Selection & Step Navigation** - `Asia/Kolkata` date selection, 1-tap presets, inclusive day calculation, estimate recalculation, and back navigation with state preservation (completed 2026-12-13)
 - [ ] **Phase 3: Modular Contact Step & Turnstile Widget** - OTP-ready `ContactStep` with `+91` Indian mobile normalization/validation, Cloudflare Turnstile widget, and `"Call me"` gating
 - [ ] **Phase 4: Lead Creation API, Rate Limiting & Resend Alerts** - Server-authoritative `POST /api/leads` with honeypot, Turnstile verify, Postgres rate limits, DB-first lead save, and `LARGE ORDER` Resend email with retry
 - [ ] **Phase 5: Mobile Polish, Thank-You Screen & Production Launch** - Keyboard-aware sticky bar, `next/image` optimization, thank-you summary screen, custom domain DNS, and live 360px QA
@@ -51,10 +51,10 @@ Plans:
 **Plans:** 4 plans
 
 Plans:
-- [ ] 02-01-PLAN.md — Vertical tracer: Step 1 → Step 2 IST date domain (`src/lib/dates.ts`), `DateStep`, & unit tests
-- [ ] 02-02-PLAN.md — Multi-day `StickyBottomBar`, `computeMultiDayTotal`, Safari date CSS, & component tests
-- [ ] 02-03-PLAN.md — History API (`pushState`/`popstate`), `sessionStorage` draft sync, & `BookingFunnel` integration tests
-- [ ] 02-04-PLAN.md — Full build/secret-scan verification & 360px real-phone IST date/Back QA
+- [x] 02-01-PLAN.md — Vertical tracer: Step 1 → Step 2 IST date domain (`src/lib/dates.ts`), `DateStep`, & unit tests
+- [x] 02-02-PLAN.md — Multi-day `StickyBottomBar`, `computeMultiDayTotal`, Safari date CSS, & component tests
+- [x] 02-03-PLAN.md — History API (`pushState`/`popstate`), `sessionStorage` draft sync, & `BookingFunnel` integration tests
+- [x] 02-04-PLAN.md — Full build/secret-scan verification & 360px real-phone IST date/Back QA
 **UI hint**: yes
 
 ### Phase 3: Modular Contact Step & Turnstile Widget
@@ -103,7 +103,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Project Setup, Database Privacy & 360px Catalog | 4/4 | Complete | 2026-12-12 |
-| 2. IST Date Selection & Step Navigation | 0/4 | Planned | - |
+| 2. IST Date Selection & Step Navigation | 4/4 | Complete | 2026-12-13 |
 | 3. Modular Contact Step & Turnstile Widget | 0/TBD | Not started | - |
 | 4. Lead Creation API, Rate Limiting & Resend Alerts | 0/TBD | Not started | - |
 | 5. Mobile Polish, Thank-You Screen & Production Launch | 0/TBD | Not started | - |
